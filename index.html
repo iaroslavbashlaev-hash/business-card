@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student | Иван Иванов</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Простые иконки через SVG спрайт (не Font Awesome) -->
+    <link rel='ico' href='./img/student.png'>
+</head>
+<body>
+    <main class="card">
+        <!-- Левый блок с основной информацией -->
+        <div class="card-left">
+            <div class="avatar-section">
+                <div class="avatar-placeholder">
+                    <!-- Простой аватар-инициалы вместо фото -->
+                    <span class="avatar-initials">АП</span>
+                </div>
+                <div class="basic-info">
+                    <h1 class="name">Иван Иванов</h1>
+                    <p class="title">Student</p>
+                    <div class="location">
+                        <span class="location__span">Королев, Россия</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bio">
+                <p>Я люблю изучать frontend разработку. На данный момент работаю над созданием своей визитки. Я использую такие файлы как HTML и CSS. В скором времени добавлю интерактивность с помощью JS.</p>
+            </div>
+
+            <div class="tech-stack">
+                <h2><i class="bi bi-code-slash"></i> Frontend Stack </h2>
+                <div class="stack-items">
+                    <span class="stack-item">JavaScript</span>
+                    <span class="stack-item">GitHub</span>
+                    <span class="stack-item">HTML</span>
+                    <span class="stack-item">CSS</span>
+                    <span class="stack-item">VS code</span>
+                    <span class="stack-item">Expensions VS Code</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правый блок с контактами и ссылками -->
+        <div class="card-right">
+            <div class="contact-section">
+                <h2><i class="bi bi-person-lines-fill"></i> Контакты</h2>
+                <ul class="contacts">
+                    <li>
+                        <i class="bi bi-envelope"></i>
+                        <a href="mailto:alexey.petrov@dev.com">ivanivanov@ynadex.ru</a>
+                    </li>
+                    <li>
+                        <i class="bi bi-telephone"></i>
+                        <a href="tel:+79111234567">+7 (999) 999-99-99</a>
+                    </li>
+            <div class="links">
+                <h2><i class="bi bi-link-45deg"></i> Ссылки</h2>
+                <div class="link-buttons">
+                    <a href="https://github.com" class="link-button github">
+                        <i class="bi bi-github"></i> GitHub
+                    </a>
+                    <a href="https://linkedin.com" class="link-button linkedin">
+                        <i class="bi bi-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="#" class="link-button portfolio">
+                        <i class="bi bi-folder2-open"></i> Портфолио
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Простой код разработчика - переключение темы
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.querySelector('.card');
+            
+            // Переключение темы по двойному клику (пасхалка)
+            card.addEventListener('dblclick', () => {
+                card.classList.toggle('dark-mode');
+                const isDark = card.classList.contains('dark-mode');
+                document.body.style.backgroundColor = isDark ? '#1a1a1a' : '#f5f5f5';
+                console.log(`Тема переключена: ${isDark ? 'темная' : 'светлая'}`);
+            });
+
+            // Копирование email при клике
+            document.querySelector('a[href^="mailto"]').addEventListener('click', (e) => {
+                e.preventDefault();
+                const email = e.target.textContent;
+                navigator.clipboard.writeText(email);
+                const originalText = e.target.textContent;
+                e.target.textContent = 'Скопировано!';
+                setTimeout(() => e.target.textContent = originalText, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
